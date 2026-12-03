@@ -493,12 +493,544 @@
       font-size: 14px;
     }
 
+    /* ===== Action Bar & Manual Verification Form ===== */
+    .verify-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--gray-200);
+    }
+    .verify-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-outline-sm, .btn-portal-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .btn-outline-sm {
+      background: var(--gray-50);
+      color: var(--gray-700);
+      border: 1px solid var(--gray-200);
+    }
+    .btn-outline-sm:hover {
+      background: #fff;
+      border-color: #0d555c;
+      color: #0d555c;
+    }
+    .btn-portal-sm {
+      background: linear-gradient(135deg, #0d555c, #0f766e);
+      color: #fff;
+      border: 1px solid #0d555c;
+      box-shadow: 0 2px 8px rgba(13, 85, 92, 0.22);
+    }
+    .btn-portal-sm:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .verify-form-card {
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      animation: fadeUp 0.25s ease;
+    }
+    .verify-form-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .verify-form-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0d555c;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .verify-form-sub {
+      font-size: 12.5px;
+      color: var(--gray-500);
+      margin-top: 2px;
+    }
+    .vf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .vf-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .vf-field.full {
+      grid-column: 1 / -1;
+    }
+    .vf-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-700);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .vf-req {
+      color: var(--danger);
+    }
+    .vf-input, .vf-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--gray-300);
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--gray-900);
+      outline: none;
+      transition: var(--transition);
+    }
+    .vf-input:focus, .vf-select:focus {
+      border-color: #0d555c;
+      box-shadow: 0 0 0 3px rgba(13, 85, 92, 0.12);
+    }
+    .vf-hint {
+      font-size: 11.5px;
+      color: var(--gray-500);
+    }
+    .vf-reg-wrap {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+    .vf-reg-wrap .vf-input {
+      width: 100%;
+      padding-right: 92px;
+    }
+    .vf-lookup-btn {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: calc(100% - 10px);
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(13, 85, 92, 0.28);
+      background: #f0fdfa;
+      color: #0d555c;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: var(--transition);
+    }
+    .vf-lookup-btn:hover {
+      background: #0d555c;
+      color: #fff;
+    }
+    .vf-lookup-status {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 0.2s ease;
+    }
+    .vf-lookup-status.show {
+      display: flex;
+    }
+    .vf-lookup-status.loading-state {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+    }
+    .vf-lookup-status.info-state {
+      background: #f8fafc;
+      border: 1px solid var(--gray-200);
+      color: var(--gray-600);
+    }
+    .vf-lookup-status.warn-state {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+    .vf-mobile-card {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);
+      border: 1.5px solid rgba(13, 85, 92, 0.28);
+      box-shadow: 0 3px 12px rgba(13, 85, 92, 0.06);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      animation: fadeUp 0.24s ease;
+    }
+    .vf-mobile-card.show {
+      display: flex;
+    }
+    .vf-mobile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .vf-mobile-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 100px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid #bbf7d0;
+    }
+    .vf-phone-preview-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid var(--gray-200);
+      overflow: hidden;
+    }
+    .vf-phone-prefix {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #0d555c;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .vf-last2-input {
+      width: 66px;
+      flex-shrink: 0;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 2px solid #0d555c;
+      background: #f0fdfa;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-align: center;
+      color: #0f172a;
+      outline: none;
+      transition: var(--transition);
+    }
+    .vf-last2-input:focus {
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(13, 85, 92, 0.16);
+    }
+    .vf-last2-input.is-error {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+    .vf-last2-input.is-valid {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+    .vf-alt-phones {
+      font-size: 11px;
+      color: var(--gray-600);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .vf-step-feedback {
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    .vf-step-feedback.show {
+      display: flex;
+    }
+    .vf-step-feedback.err {
+      color: #b91c1c;
+    }
+    .vf-step-feedback.ok {
+      color: #15803d;
+    }
+    .vf-error {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .vf-error.show {
+      display: flex;
+    }
+    .vf-submit-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .vf-promo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(13, 85, 92, 0.28);
+      background: #f8fafc;
+      color: #0d555c;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: var(--transition);
+    }
+    .vf-promo-btn:hover {
+      background: #f0fdfa;
+      border-color: #0d555c;
+    }
+    .vf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(135deg, #0d555c, #0f766e);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(13, 85, 92, 0.25);
+      transition: var(--transition);
+    }
+    .vf-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .vf-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ===== Single-Screen Promotional Popup Modal ===== */
+    .promo-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+    }
+    .promo-backdrop.active {
+      display: flex;
+      animation: fadeScale 0.22s ease;
+    }
+    .promo-modal {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92dvh;
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+    }
+    .promo-header {
+      background: linear-gradient(135deg, #0a4147 0%, #0d555c 60%, #11646c 100%);
+      color: #fff;
+      padding: 16px 18px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #c5a059;
+    }
+    .promo-badge-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(197,160,89,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #fcd34d;
+      flex-shrink: 0;
+    }
+    .promo-close-x {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .promo-close-x:hover {
+      background: rgba(255,255,255,0.22);
+    }
+    .promo-head-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      padding-right: 26px;
+    }
+    .promo-head-sub {
+      font-size: 11.5px;
+      color: #d1fae5;
+      margin-top: 2px;
+    }
+    .promo-body {
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .promo-lead {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--gray-700);
+    }
+    .promo-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .promo-feat {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f766e;
+    }
+    .promo-feat i {
+      color: #c5a059;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .promo-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .promo-cta {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0d555c, #0f766e);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(13, 85, 92, 0.28);
+    }
+    .promo-cta:hover {
+      filter: brightness(1.06);
+    }
+    .promo-skip {
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--gray-200);
+      background: var(--gray-50);
+      color: var(--gray-600);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .promo-skip:hover {
+      background: var(--gray-100);
+      color: var(--gray-900);
+    }
+
     /* ===== Responsive ===== */
     @media (max-width: 768px) {
-      body { padding: 12px; }
+      body { padding: 12px 12px 72px; }
       .header { padding: 18px 16px 14px; }
       .student-card { padding: 16px; }
       .grid { grid-template-columns: 1fr; }
+      .vf-grid { grid-template-columns: 1fr; }
       .profile {
         flex-direction: column;
         text-align: center;
@@ -522,6 +1054,12 @@
       .item-value { font-size: 14px; }
       .item { padding: 8px 12px; gap: 10px; }
       .item-icon { width: 26px; height: 26px; font-size: 12px; }
+      .promo-features { grid-template-columns: 1fr; }
+      .vf-phone-prefix { font-size: 14px; letter-spacing: 0.3px; }
+      .vf-last2-input { width: 58px; font-size: 15px; padding: 4px 6px; }
+      .vf-submit-row { gap: 6px; }
+      .vf-promo-btn { font-size: 11.5px; padding: 8px 9px; gap: 4px; }
+      .vf-btn { font-size: 12px; padding: 8px 12px; gap: 5px; }
     }
   </style>
 </head>
@@ -529,21 +1067,130 @@
   <div class="main-container">
     <!-- Header -->
     <div class="header">
-      <img src="png/logo.png" alt="লোগো" class="logo" onerror="this.style.display='none'">
+      <img src="/PNG/logo.png" alt="লোগো" class="logo" onerror="this.style.display='none';">
       <div class="header-title">ভেরিফিকেশন সিস্টেম</div>
       <div class="header-sub">শিক্ষার্থী আইডি কার্ড</div>
-      <div id="yearDisplay" class="year-badge">শিক্ষাবর্ষ: লোড হচ্ছে...</div>
+      <div id="yearDisplay" class="year-badge">শিক্ষাবর্ষ: নির্বাচন করুন</div>
     </div>
 
     <!-- Content -->
     <div class="student-card">
+      <div id="verifyActionsBar" class="verify-actions-bar" style="display:none;">
+        <div class="verify-actions-group">
+          <button type="button" id="toggleManualSearchBtn" class="btn-outline-sm">
+            <i class="fas fa-search"></i>
+            <span>অন্য শিক্ষার্থী যাচাই করুন</span>
+          </button>
+        </div>
+        <div class="verify-actions-group">
+          <a href="/student-portal" id="topPortalLinkBtn" class="btn-portal-sm">
+            <i class="fas fa-graduation-cap"></i>
+            <span>স্টুডেন্ট পোর্টাল</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Manual Student Verification Form -->
+      <div id="manualSearchContainer" class="verify-form-card" style="display:none;">
+        <div class="verify-form-head">
+          <div>
+              <div class="verify-form-title">
+              <i class="fas fa-user-shield"></i>
+              <span>অনলাইন শিক্ষার্থী যাচাই ফর্ম</span>
+            </div>
+            <div class="verify-form-sub">সঠিক শিক্ষাবর্ষ, জামাত ও আইডি দিলে স্বয়ংক্রিয়ভাবে মোবাইল নম্বর প্রিভিউ হবে; অতঃপর শেষ ২ সংখ্যা দিয়ে প্রোফাইল দেখুন</div>
+          </div>
+        </div>
+        <form id="manualVerifyForm" novalidate>
+          <div class="vf-grid">
+            <div class="vf-field">
+              <label class="vf-label" for="vfYear">শিক্ষাবর্ষ <span class="vf-req">*</span></label>
+              <select id="vfYear" class="vf-select" required></select>
+              <input type="text" id="vfYearCustom" class="vf-input" placeholder="শিক্ষাবর্ষ লিখুন (যেমন: ১৪৪৭-৪৮)" style="display:none; margin-top:4px;">
+            </div>
+            <div class="vf-field">
+              <label class="vf-label" for="vfJamat">জামাত/শ্রেণী <span class="vf-req">*</span></label>
+              <select id="vfJamat" class="vf-select" required>
+                <option value="">-- জামাত নির্বাচন করুন --</option>
+                <option value="রওজাতুল আতফাল (শিশু শ্রেণী)">১. রওজাতুল আতফাল (শিশু শ্রেণী)</option>
+                <option value="ইবতিদাইয়া আওয়াল (১ম শ্রেণী)">২. ইবতিদাইয়া আওয়াল (১ম শ্রেণী)</option>
+                <option value="ইবতিদাইয়া ছানী (২য় শ্রেণী)">৩. ইবতিদাইয়া ছানী (২য় শ্রেণী)</option>
+                <option value="ইবতিদাইয়া ছালেছ (৩য় শ্রেণী)">৪. ইবতিদাইয়া ছালেছ (৩য় শ্রেণী)</option>
+                <option value="ইবতিদাইয়া রাবে (৪র্থ শ্রেণী)">৫. ইবতিদাইয়া রাবে (৪র্থ শ্রেণী)</option>
+                <option value="ইবতিদাইয়া খামেছ (৫ম শ্রেণী)">৬. ইবতিদাইয়া খামেছ (৫ম শ্রেণী)</option>
+                <option value="মুতাওয়াসসিতাহ আওয়াল (মিযান)">৭. মুতাওয়াসসিতাহ আওয়াল (মিযান)</option>
+                <option value="মুতাওয়াসসিতাহ ছানী (নাহবেমীর)">৮. মুতাওয়াসসিতাহ ছানী (নাহবেমীর)</option>
+                <option value="সানাবিয়া - কুদূরী (হেদায়াতুন্নাহু)">৯. সানাবিয়া - কুদূরী (হেদায়াতুন্নাহু)</option>
+                <option value="সানাবিয়া উলিয়া (শরহে বেকায়া)">১০. সানাবিয়া উলিয়া (শরহে বেকায়া)</option>
+                <option value="ফযীলাত আওয়াল - হেদায়া (জালালাইন)">১১. ফযীলাত আওয়াল - হেদায়া (জালালাইন)</option>
+                <option value="ফযীলাত ছানী (মেশকাত)">১২. ফযীলাত ছানী (মেশকাত)</option>
+                <option value="তাকমিল - দাওরায়ে হাদিস">১৩. তাকমিল - দাওরায়ে হাদিস</option>
+                <option value="ইবতিদাইয়া - বিশেষ জামাত">১৪. ইবতিদাইয়া - বিশেষ জামাত</option>
+                <option value="__custom__">অন্যান্য (নিজে লিখুন)</option>
+              </select>
+              <input type="text" id="vfJamatCustom" class="vf-input" placeholder="জামাতের নাম লিখুন" style="display:none; margin-top:4px;">
+            </div>
+            <div class="vf-field full">
+              <label class="vf-label" for="vfReg">রেজিস্ট্রেশন / আইডি নম্বর <span class="vf-req">*</span></label>
+              <div class="vf-reg-wrap">
+                <input type="text" id="vfReg" class="vf-input" placeholder="আইডি নম্বর লিখুন (যেমন: 2026001 বা ১৬২) — সম্পূর্ণ হলে স্বয়ংক্রিয়ভাবে মোবাইল নম্বর দেখাবে" autocomplete="off" required>
+                <button type="button" id="vfCheckIdBtn" class="vf-lookup-btn" title="আইডি খুঁজুন">
+                  <i class="fas fa-search"></i>
+                  <span>যাচাই</span>
+                </button>
+              </div>
+              <span class="vf-hint">শিক্ষাবর্ষ ও জামাত নির্বাচন করে আইডি নম্বর লিখলে ডাটাবেজ থেকে অভিভাবকের মোবাইল নম্বর প্রিভিউ হবে</span>
+            </div>
+          </div>
+
+          <div id="vfLookupStatus" class="vf-lookup-status"></div>
+
+          <!-- Step 2: Revealed after Student Year + Jamat + ID match via secure server API -->
+          <div id="vfMobileVerifyStep" class="vf-mobile-card">
+            <div class="vf-mobile-head">
+              <div class="vf-mobile-badge">
+                <i class="fas fa-circle-check"></i>
+                <span>আইডি পাওয়া গেছে</span>
+              </div>
+              <span style="font-size:11.5px; color:#0d555c; font-weight:700;">মোবাইলের শেষ ২ সংখ্যা বসান <span class="vf-req">*</span></span>
+            </div>
+            <div class="vf-phone-preview-row">
+              <span class="vf-phone-prefix" id="vfPhonePrefix">
+                <i class="fas fa-phone" style="font-size:12px;"></i>
+                <span id="vfPhonePrefixDigits">017XXXXXXXX</span>
+              </span>
+              <input type="text" id="vfLast2" class="vf-last2-input" maxlength="2" inputmode="numeric" placeholder="••" autocomplete="off" aria-label="মোবাইল নম্বরের শেষ ২ সংখ্যা">
+            </div>
+            <div id="vfAltPhonesText" class="vf-alt-phones" style="display:none;"></div>
+            <div id="vfLast2Feedback" class="vf-step-feedback"></div>
+          </div>
+
+          <div id="vfErrorBox" class="vf-error">
+            <i class="fas fa-circle-exclamation"></i>
+            <span id="vfErrorText"></span>
+          </div>
+
+          <div class="vf-submit-row">
+            <button type="button" id="openPromoBtn" class="vf-promo-btn">
+              <i class="fas fa-bullhorn"></i>
+              <span>স্টুডেন্ট পোর্টাল সম্পর্কে জানুন</span>
+            </button>
+            <button type="submit" id="vfSubmitBtn" class="vf-submit vf-btn">
+              <span>প্রোফাইলে প্রবেশ করুন</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
       <div id="studentInfo">
         <div class="loading">
           <div class="spinner"></div>
           <p>তথ্য লোড হচ্ছে...</p>
         </div>
       </div>
-      <div style="text-align: center;">
+
+      <div style="text-align: center; margin-top: 8px;">
         <a href="index.html" class="home-link">
           <i class="fas fa-arrow-left"></i> ফিরে যান
         </a>
@@ -554,7 +1201,7 @@
     <div class="bottom-bar">
       <a href="index.html#home"><i class="fas fa-home"></i> হোম</a>
       <a href="index.html#vorti"><i class="fas fa-pen"></i> ভর্তি</a>
-      <a href="index.html#gallery"><i class="fas fa-image"></i> গ্যালারি</a>
+      <a href="/student-portal"><i class="fas fa-graduation-cap"></i> পোর্টাল</a>
       <a href="index.html#contact"><i class="fas fa-phone"></i> যোগাযোগ</a>
     </div>
 
@@ -570,24 +1217,82 @@
         <span class="overlay-sub" id="overlaySub"></span>
       </div>
     </div>
+
+    <!-- Student Portal Promotional Popup Modal -->
+    <div id="promoBackdrop" class="promo-backdrop" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+      <div class="promo-modal">
+        <div class="promo-header">
+          <div class="promo-badge-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div>
+            <div id="promoTitle" class="promo-head-title">অনলাইন স্টুডেন্ট পোর্টাল চালু হয়েছে!</div>
+            <div class="promo-head-sub">অভিভাবক ও শিক্ষার্থীদের জন্য রিয়েল-টাইম ডিজিটাল সেবা</div>
+          </div>
+          <button type="button" id="promoCloseX" class="promo-close-x" aria-label="বন্ধ করুন">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="promo-body">
+          <p class="promo-lead">
+            এখন ঘরে বসেই সন্তানের প্রতিদিনের বায়োমেট্রিক হাজিরা, মাসিক বেতন-ফি খতিয়ান, পরীক্ষার মার্কশিট ও ছুটির আবেদন সরাসরি মোবাইল থেকেই দেখুন।
+          </p>
+          <div class="promo-features">
+            <div class="promo-feat"><i class="fas fa-fingerprint"></i><span>লাইভ হাজিরা ও পাঞ্চ লগ</span></div>
+            <div class="promo-feat"><i class="fas fa-receipt"></i><span>মাসিক বেতন ও রসিদ</span></div>
+            <div class="promo-feat"><i class="fas fa-award"></i><span>রেজাল্ট ও ডিজিটাল আইডি</span></div>
+            <div class="promo-feat"><i class="fas fa-calendar-check"></i><span>অনলাইন ছুটির আবেদন</span></div>
+          </div>
+          <div class="promo-actions">
+            <a href="/student-portal" id="promoCtaLink" class="promo-cta">
+              <i class="fas fa-arrow-right-to-bracket"></i>
+              <span>শিক্ষার্থী পোর্টালে প্রবেশ করুন</span>
+            </a>
+            <button type="button" id="promoSkipBtn" class="promo-skip">
+              বাদ দিন / বন্ধ করুন
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
     (function() {
-      const SUPABASE_URL = 'https://fhgnqvyibgobdswqrgpe.supabase.co';
-      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZoZ25xdnlpYmdvYmRzd3FyZ3BlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0NjAzMzMsImV4cCI6MjEwODAzNjMzM30.EMPgvqFKx3UUDFcTbhgzw4AE04QuFukIiQchf2wFK6I';
-
       const params = new URLSearchParams(window.location.search);
       const yearParam = (params.get('year') || '').trim();
       const jamatParam = (params.get('jamat') || '').trim();
       const regRaw = (params.get('reg') || '').trim();
-      const rollRaw = (params.get('roll') || '').trim();
 
       const overlay = document.getElementById('statusOverlay');
       const overlayMain = document.getElementById('overlayMain');
       const overlaySub = document.getElementById('overlaySub');
       const infoDiv = document.getElementById('studentInfo');
       const yearDiv = document.getElementById('yearDisplay');
+      const actionsBar = document.getElementById('verifyActionsBar');
+      const toggleManualSearchBtn = document.getElementById('toggleManualSearchBtn');
+      const topPortalLinkBtn = document.getElementById('topPortalLinkBtn');
+      const manualSearchContainer = document.getElementById('manualSearchContainer');
+      const manualVerifyForm = document.getElementById('manualVerifyForm');
+      const vfYear = document.getElementById('vfYear');
+      const vfYearCustom = document.getElementById('vfYearCustom');
+      const vfJamat = document.getElementById('vfJamat');
+      const vfJamatCustom = document.getElementById('vfJamatCustom');
+      const vfReg = document.getElementById('vfReg');
+      const vfCheckIdBtn = document.getElementById('vfCheckIdBtn');
+      const vfLookupStatus = document.getElementById('vfLookupStatus');
+      const vfMobileVerifyStep = document.getElementById('vfMobileVerifyStep');
+      const vfPhonePrefixDigits = document.getElementById('vfPhonePrefixDigits');
+      const vfAltPhonesText = document.getElementById('vfAltPhonesText');
+      const vfLast2Feedback = document.getElementById('vfLast2Feedback');
+      const vfLast2 = document.getElementById('vfLast2');
+      const vfErrorBox = document.getElementById('vfErrorBox');
+      const vfErrorText = document.getElementById('vfErrorText');
+      const vfSubmitBtn = document.getElementById('vfSubmitBtn');
+
+      const promoBackdrop = document.getElementById('promoBackdrop');
+      const promoCloseX = document.getElementById('promoCloseX');
+      const promoSkipBtn = document.getElementById('promoSkipBtn');
+      const promoCtaLink = document.getElementById('promoCtaLink');
+      const openPromoBtn = document.getElementById('openPromoBtn');
 
       function escapeHtml(str) {
         if (str === null || str === undefined) return '';
@@ -642,7 +1347,6 @@
           return 'class-9';
         }
         const norm = clean.toLowerCase();
-
         if (norm.includes('দাওরা') || norm.includes('তাকমিল') || norm.includes('তাকমীল')) return 'class-13';
         if (norm.includes('মেশকাত') || norm.includes('মিশকাত') || norm.includes('ফযীলাত ছানী') || norm.includes('ফজিলত ছানী')) return 'class-12';
         if (((norm.includes('হেদায়া') || norm.includes('হেদায়েত')) && !norm.includes('হেদায়াতুন্নাহু') && !norm.includes('হেদায়েতুন্নাহু')) || norm.includes('জালালাইন') || norm.includes('ফযীলাত আওয়াল') || norm.includes('ফজিলত আওয়াল')) return 'class-11';
@@ -659,421 +1363,717 @@
         if (norm.includes('হিফজ') || norm.includes('হিফয')) return 'hifz';
         if (norm.includes('নাযেরা') || norm.includes('নাজেরা')) return 'nazera';
         if (norm.includes('নূরানী') || norm.includes('নুরানী')) return 'noorani';
-
+        if (norm.includes('বিশেষ')) return 'special-jamat';
         return norm;
       }
 
-      function isJamatMatch(row, targetJamat) {
-        if (!targetJamat) return true;
-        const extra = (row && row.additional_fields) || {};
-        const candidates = [
-          row.jamat_name,
-          row.full_jamat_name,
-          extra['জামাত'],
-          extra['জামাত/শ্রেণী'],
-          extra['পূর্ণ জামাতের নাম'],
-          extra['পূর্ণ জামাত'],
-          extra.class
-        ].filter(Boolean);
-
-        const targetNorm = normalizeBengaliText(targetJamat);
-        const targetCanonical = getCanonicalJamatId(targetNorm);
-
-        for (let i = 0; i < candidates.length; i++) {
-          const candNorm = normalizeBengaliText(candidates[i]);
-          if (!candNorm) continue;
-          if (candNorm === targetNorm || candNorm.toLowerCase() === targetNorm.toLowerCase()) {
-            return true;
-          }
-          const candCanonical = getCanonicalJamatId(candNorm);
-          if (candCanonical && targetCanonical && candCanonical === targetCanonical) {
-            return true;
-          }
-          if (candNorm.includes(targetNorm) || targetNorm.includes(candNorm)) {
-            return true;
-          }
+      function showVfError(msg) {
+        if (!msg) {
+          vfErrorBox.classList.remove('show');
+          vfErrorText.innerText = '';
+          return;
         }
-        return false;
+        vfErrorText.innerText = msg;
+        vfErrorBox.classList.add('show');
       }
 
-      function isYearMatch(row, targetYear) {
-        if (!targetYear) return true;
-        const extra = (row && row.additional_fields) || {};
-        const rowYear = normalizeBengaliText(row.academic_year_title || extra['শিক্ষাবর্ষ'] || extra.academicYearLabel || '');
-        if (!rowYear) return false;
-
-        const uClean = bnToEnNumber(normalizeBengaliText(targetYear)).replace(/\s+/g, '').toLowerCase();
-        const rClean = bnToEnNumber(rowYear).replace(/\s+/g, '').toLowerCase();
-
-        if (uClean === rClean || rClean.includes(uClean) || uClean.includes(rClean)) {
-          return true;
+      function openPromoModal() {
+        promoBackdrop.classList.add('active');
+      }
+      function closePromoModal(rememberDismiss) {
+        promoBackdrop.classList.remove('active');
+        if (rememberDismiss) {
+          try { sessionStorage.setItem('verify_promo_dismissed', '1'); } catch {}
         }
+      }
+      promoCloseX.addEventListener('click', function() { closePromoModal(true); });
+      promoSkipBtn.addEventListener('click', function() { closePromoModal(true); });
+      promoBackdrop.addEventListener('click', function(e) {
+        if (e.target === promoBackdrop) closePromoModal(true);
+      });
+      openPromoBtn.addEventListener('click', function() { openPromoModal(); });
 
-        // Check Hijri year match (e.g. 1445, 1446, 1447, 1448)
-        const uHijri = uClean.match(/(14\d{2})/);
-        const rHijri = rClean.match(/(14\d{2})/);
-        if (uHijri && rHijri) {
-          return uHijri[1] === rHijri[1];
+      function getJamatSortRank(label) {
+        const canon = getCanonicalJamatId(label);
+        const orderMap = {
+          'class-1': 1,
+          'class-2': 2,
+          'class-3': 3,
+          'class-4': 4,
+          'class-5': 5,
+          'class-6': 6,
+          'class-7': 7,
+          'class-8': 8,
+          'class-9': 9,
+          'class-10': 10,
+          'class-11': 11,
+          'class-12': 12,
+          'class-13': 13,
+          'special-jamat': 14,
+          'noorani': 15,
+          'nazera': 16,
+          'hifz': 17
+        };
+        if (Object.prototype.hasOwnProperty.call(orderMap, canon)) {
+          return orderMap[canon];
         }
-
-        // Fallback: Gregorian session starting year
-        const uGreg = uClean.match(/(20\d{2})/);
-        const rGreg = rClean.match(/(20\d{2})/);
-        if (uGreg && rGreg) {
-          return uGreg[1] === rGreg[1];
-        }
-
-        return false;
+        return 100;
       }
 
-      function isRegMatch(row, targetRegClean) {
-        if (!targetRegClean) return false;
-        const extra = (row && row.additional_fields) || {};
-        const candidates = [
-          row.registration_no,
-          row.legacy_id,
-          row.student_id,
-          extra['রেজিস্ট্রেশন/আইডি নম্বর'],
-          extra['রেজিস্ট্রেশন/আইডি'],
-          extra.id
+      async function loadVerifyMetadata() {
+        const defaultYears = [
+          '১৪৪৭-৪৮ হিজরী/২০২৬-২৭ ঈসায়ী',
+          '১৪৪৮-৪৯ হিজরী/২০২৭-২৮ ঈসায়ী',
+          '১৪৪৬-৪৭ হিজরী/২০২৫-২৬ ঈসায়ী',
+          '১৪৪৫-৪৬ হিজরী/২০২৪-২৫ ঈসায়ী'
         ];
-        for (let i = 0; i < candidates.length; i++) {
-          if (normalizeRegToken(candidates[i]) === targetRegClean) {
-            return true;
+        const fallbackJamats = [
+          'রওজাতুল আতফাল (শিশু শ্রেণী)',
+          'ইবতিদাইয়া আওয়াল (১ম শ্রেণী)',
+          'ইবতিদাইয়া ছানী (২য় শ্রেণী)',
+          'ইবতিদাইয়া ছালেছ (৩য় শ্রেণী)',
+          'ইবতিদাইয়া রাবে (৪র্থ শ্রেণী)',
+          'ইবতিদাইয়া খামেছ (৫ম শ্রেণী)',
+          'মুতাওয়াসসিতাহ আওয়াল (মিযান)',
+          'মুতাওয়াসসিতাহ ছানী (নাহবেমীর)',
+          'সানাবিয়া - কুদূরী (হেদায়াতুন্নাহু)',
+          'সানাবিয়া উলিয়া (শরহে বেকায়া)',
+          'ফযীলাত আওয়াল - হেদায়া (জালালাইন)',
+          'ফযীলাত ছানী (মেশকাত)',
+          'তাকমিল - দাওরায়ে হাদিস',
+          'ইবতিদাইয়া - বিশেষ জামাত'
+        ];
+
+        let yearsList = defaultYears.slice();
+        let currentTitle = defaultYears[0];
+        let mergedJamats = fallbackJamats.slice();
+
+        try {
+          const res = await fetch('/api/public/verify/meta', { method: 'GET', credentials: 'same-origin' });
+          if (res.ok) {
+            const payload = await res.json();
+            if (payload && Array.isArray(payload.years) && payload.years.length > 0) {
+              yearsList = payload.years;
+              if (payload.currentYear) currentTitle = payload.currentYear;
+            }
+            if (payload && Array.isArray(payload.jamats) && payload.jamats.length > 0) {
+              mergedJamats = payload.jamats.slice();
+            }
           }
-        }
-        return false;
-      }
+        } catch {}
 
-      function formatDobDisplay(rawDob) {
-        if (!rawDob) return '';
-        const clean = String(rawDob).trim();
-        const isoMatch = clean.match(/^(\d{4})-(\d{2})-(\d{2})/);
-        if (isoMatch) {
-          return isoMatch[3] + '/' + isoMatch[2] + '/' + isoMatch[1];
-        }
-        return clean;
-      }
-
-      const regClean = normalizeRegToken(regRaw);
-      const rollClean = rollRaw ? normalizeRegToken(rollRaw) : '';
-
-      if (!yearParam || !jamatParam || !regClean) {
-        infoDiv.innerHTML = `
-          <div class="not-found">
-            <i class="fas fa-exclamation-triangle"></i>
-            <h2>সঠিক তথ্য দিন</h2>
-            <p>year, jamat, reg প্রয়োজন</p>
-            <div class="sub">roll নম্বর ঐচ্ছিক</div>
-          </div>
-        `;
-        yearDiv.innerHTML = 'শিক্ষাবর্ষ: পাওয়া যায়নি';
-        overlay.classList.remove('active', 'warning');
-        return;
-      }
-
-      yearDiv.innerHTML = `শিক্ষাবর্ষ: ${escapeHtml(yearParam)}`;
-
-      async function querySupabaseStudents(queryString) {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/students?${queryString}`, {
-          method: 'GET',
-          headers: {
-            'apikey': SUPABASE_ANON_KEY,
-            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-            'Accept': 'application/json'
-          }
+        vfYear.innerHTML = '';
+        yearsList.forEach(function(yr) {
+          const opt = document.createElement('option');
+          opt.value = yr;
+          opt.textContent = yr;
+          vfYear.appendChild(opt);
         });
-        if (!res.ok) {
-          throw new Error('Supabase fetch failed: ' + res.status);
+        if (yearParam && yearsList.indexOf(yearParam) === -1) {
+          const paramOpt = document.createElement('option');
+          paramOpt.value = yearParam;
+          paramOpt.textContent = yearParam;
+          vfYear.insertBefore(paramOpt, vfYear.firstChild);
         }
-        return res.json();
+        const customYearOpt = document.createElement('option');
+        customYearOpt.value = '__custom__';
+        customYearOpt.textContent = 'অন্যান্য শিক্ষাবর্ষ (নিজে লিখুন)';
+        vfYear.appendChild(customYearOpt);
+        vfYear.value = yearParam || currentTitle;
+
+        mergedJamats.sort(function(a, b) {
+          const ra = getJamatSortRank(a);
+          const rb = getJamatSortRank(b);
+          if (ra !== rb) return ra - rb;
+          return a.localeCompare(b, 'bn');
+        });
+
+        const prevJamat = vfJamat.value;
+        vfJamat.innerHTML = '<option value="">-- জামাত নির্বাচন করুন --</option>';
+        mergedJamats.forEach(function(j, idx) {
+          const opt = document.createElement('option');
+          opt.value = j;
+          opt.textContent = enToBnNumber(String(idx + 1)) + '. ' + j;
+          vfJamat.appendChild(opt);
+        });
+        if (jamatParam && mergedJamats.indexOf(jamatParam) === -1) {
+          const pOpt = document.createElement('option');
+          pOpt.value = jamatParam;
+          pOpt.textContent = jamatParam;
+          vfJamat.appendChild(pOpt);
+        }
+        const customJamatOpt = document.createElement('option');
+        customJamatOpt.value = '__custom__';
+        customJamatOpt.textContent = 'অন্যান্য (নিজে লিখুন)';
+        vfJamat.appendChild(customJamatOpt);
+
+        if (jamatParam) vfJamat.value = jamatParam;
+        else if (prevJamat) vfJamat.value = prevJamat;
       }
 
-      async function findMatchingStudent() {
-        const regEn = bnToEnNumber(regRaw).trim();
-        const regBn = enToBnNumber(regEn);
-        const legacyAutoPattern = regEn + '__ay_*';
+      vfYear.addEventListener('change', function() {
+        vfYearCustom.style.display = vfYear.value === '__custom__' ? 'block' : 'none';
+      });
+      vfJamat.addEventListener('change', function() {
+        vfJamatCustom.style.display = vfJamat.value === '__custom__' ? 'block' : 'none';
+      });
 
-        // 1. Direct indexed query for this registration / legacy / student ID
-        const orFilter = [
-          `registration_no.eq.${regEn}`,
-          `registration_no.eq.${regBn}`,
-          `legacy_id.eq.${regEn}`,
-          `legacy_id.eq.${regBn}`,
-          `legacy_id.like.${legacyAutoPattern}`,
-          `student_id.eq.${regEn}`,
-          `student_id.eq.${regBn}`
-        ].map(part => encodeURIComponent(part)).join(',');
-
-        let candidates = await querySupabaseStudents(
-          `select=*&is_deleted=eq.false&or=(${orFilter})`
-        );
-
-        // 2. Fallback partial match if needed (e.g., leading zeros or whitespace)
-        if (!Array.isArray(candidates) || candidates.length === 0) {
-          const likeFilter = [
-            `registration_no.ilike.*${regClean}*`,
-            `legacy_id.ilike.*${regClean}*`
-          ].map(part => encodeURIComponent(part)).join(',');
-          candidates = await querySupabaseStudents(
-            `select=*&is_deleted=eq.false&or=(${likeFilter})`
-          );
+      toggleManualSearchBtn.addEventListener('click', function() {
+        const isHidden = manualSearchContainer.style.display === 'none';
+        manualSearchContainer.style.display = isHidden ? 'block' : 'none';
+        if (isHidden) {
+          vfReg.focus();
         }
+      });
 
-        if (!Array.isArray(candidates) || candidates.length === 0) {
-          return null;
-        }
+      function renderStudentResult(resultPayload, searchedYear, searchedJamat, searchedReg) {
+        actionsBar.style.display = 'flex';
+        toggleManualSearchBtn.style.display = 'inline-flex';
 
-        // Strict filtering: reg + year + jamat
-        const regMatched = candidates.filter(r => isRegMatch(r, regClean));
-        if (regMatched.length === 0) return null;
-
-        const yearMatched = regMatched.filter(r => isYearMatch(r, yearParam));
-        const yearAndJamat = yearMatched.filter(r => isJamatMatch(r, jamatParam));
-        if (yearAndJamat.length > 0) return yearAndJamat[0];
-
-        // If year matched and only one student exists for that reg in that year
-        if (yearMatched.length === 1) return yearMatched[0];
-
-        // Fallback if row had empty academic_year_title in DB
-        const emptyYearJamat = regMatched.filter(r => !r.academic_year_title && isJamatMatch(r, jamatParam));
-        if (emptyYearJamat.length > 0) return emptyYearJamat[0];
-
-        return null;
-      }
-
-      findMatchingStudent()
-        .then(row => {
-          if (!row) {
-            infoDiv.innerHTML = `
-              <div class="not-found">
-                <i class="fas fa-search"></i>
-                <h2>শিক্ষার্থী পাওয়া যায়নি</h2>
-                <p>${escapeHtml(yearParam)}</p>
-                <p style="margin-top:8px;">জামাত: ${escapeHtml(jamatParam)}<br>রেজি: ${escapeHtml(regRaw)}</p>
-                ${rollRaw ? `<div class="sub">রোল: ${escapeHtml(rollRaw)} (ঐচ্ছিক)</div>` : ''}
-              </div>
-            `;
-            overlay.classList.remove('active', 'warning');
-            return;
-          }
-
-          const extra = row.additional_fields || {};
-          const displayYear = row.academic_year_title || extra['শিক্ষাবর্ষ'] || yearParam;
-          yearDiv.innerHTML = `শিক্ষাবর্ষ: ${escapeHtml(displayYear)}`;
-
-          const studentName = row.student_name_bn || extra['শিক্ষার্থীর নাম'] || extra.name || '';
-          const studentReg = row.registration_no || (row.legacy_id ? String(row.legacy_id).split('__ay_')[0] : '') || row.student_id || extra['রেজিস্ট্রেশন/আইডি নম্বর'] || extra['রেজিস্ট্রেশন/আইডি'] || '';
-          const studentRoll = row.roll_no || extra['রোল নম্বর'] || extra.roll || '';
-          const fatherName = row.father_name_bn || extra['পিতার নাম'] || extra.fatherName || '';
-          const marhalaName = row.marhala_name || row.marhala_stage || extra['মারহালা'] || extra.marhala || '';
-          const jamatName = row.full_jamat_name || row.jamat_name || extra['জামাত/শ্রেণী'] || extra['জামাত'] || '';
-          const somoman = row.somoman || extra['সমমান'] || '';
-          const phoneMother = row.phone_mother || extra['মোবাইল (মা)'] || row.guardian_phone || extra['অভিভাবকের মোবাইল'] || extra.mobile || '';
-          const phoneFatherBrother = row.phone_father_brother || extra['মোবাইল (বাবা/ভাই)'] || row.alt_phone || extra['২য় মোবাইল'] || extra['বিকল্প মোবাইল'] || extra.altMobile || '';
-          const birthReg = row.birth_reg_no || extra['জন্ম নিবন্ধন নাম্বার'] || extra['জন্ম নিবন্ধন নম্বর'] || extra['জন্ম নিবন্ধন/NID নং'] || extra.birthReg || '';
-          const dob = formatDobDisplay(row.dob_raw || row.birth_date || extra['জন্ম তারিখ'] || extra.dob || '');
-          const address = row.full_address || extra['ঠিকানা'] || extra['স্থায়ী ঠিকানা'] || extra.address || '';
-          const blood = row.blood_group || extra['রক্তের গ্রুপ'] || extra.bloodGroup || '';
-          const rawStatus = String(row.status || extra['শিক্ষার্থী ধরণ/স্ট্যাটাস'] || extra['স্ট্যাটাস'] || '').trim();
-          const status = rawStatus.toLowerCase() === 'active' ? 'সক্রিয়' : rawStatus;
-
-          const getBadgeClass = (st) => {
-            if (!st) return 'info';
-            if (st.includes('ত্যাগকৃত') || st.includes('বহিষ্কৃত') || st.includes('বাতিল')) return 'danger';
-            if (st.includes('অধ্যয়নরত') || st.includes('অধ্যয়নরত') || st.includes('সক্রিয়') || st.includes('সক্রিয়') || st.toLowerCase() === 'active') return 'success';
-            if (st.includes('অপেক্ষমাণ') || st.includes('স্থগিত')) return 'warning';
-            return 'info';
-          };
-
-          const getBadgeIcon = (st) => {
-            if (!st) return 'fa-circle-info';
-            if (st.includes('ত্যাগকৃত') || st.includes('বহিষ্কৃত') || st.includes('বাতিল')) return 'fa-circle-exclamation';
-            if (st.includes('অধ্যয়নরত') || st.includes('অধ্যয়নরত') || st.includes('সক্রিয়') || st.includes('সক্রিয়') || st.toLowerCase() === 'active') return 'fa-circle-check';
-            if (st.includes('অপেক্ষমাণ') || st.includes('স্থগিত')) return 'fa-clock';
-            return 'fa-circle-info';
-          };
-
-          const bloodHTML = (blood && blood !== 'জানা নেই') ? `
-            <span class="blood-badge">
-              <i class="fas fa-droplet"></i>
-              <span class="label">রক্তের গ্রুপ</span>
-              ${escapeHtml(blood)}
-            </span>
-          ` : `<span class="item-value empty">${blood ? escapeHtml(blood) : 'উল্লেখ নেই'}</span>`;
-
-          const eqHTML = somoman ? escapeHtml(somoman) : `<span class="item-value empty">উল্লেখ নেই</span>`;
-          const statusLabel = status ? status.split(/[-–—]/)[0].trim() : '';
-
-          const fullHTML = `
-            <div class="profile">
-              <div>
-                <div class="profile-name">${escapeHtml(studentName || 'উল্লেখ নেই')}</div>
-                <div class="profile-id">
-                  <i class="fas fa-qrcode"></i>
-                  ${escapeHtml(studentReg || 'N/A')}
-                </div>
-              </div>
-              <div class="profile-avatar">
-                <i class="fas fa-user-graduate"></i>
-              </div>
-            </div>
-
-            <div class="grid">
-              <div class="item">
-                <div class="item-icon"><i class="fas fa-id-card"></i></div>
-                <div>
-                  <span class="item-label">রেজিস্ট্রেশন</span>
-                  <div class="item-value">${escapeHtml(studentReg || 'উল্লেখ নেই')}</div>
-                </div>
-              </div>
-
-              <div class="item">
-                <div class="item-icon"><i class="fas fa-sort-numeric-up"></i></div>
-                <div>
-                  <span class="item-label">রোল নম্বর</span>
-                  <div class="item-value">${escapeHtml(studentRoll || 'উল্লেখ নেই')}</div>
-                </div>
-              </div>
-
-              <div class="item">
-                <div class="item-icon"><i class="fas fa-user-tie"></i></div>
-                <div>
-                  <span class="item-label">পিতার নাম</span>
-                  <div class="item-value">${escapeHtml(fatherName || 'উল্লেখ নেই')}</div>
-                </div>
-              </div>
-
-              <div class="item">
-                <div class="item-icon"><i class="fas fa-graduation-cap"></i></div>
-                <div>
-                  <span class="item-label">মারহালা</span>
-                  <div class="item-value">${escapeHtml(marhalaName || 'উল্লেখ নেই')}</div>
-                </div>
-              </div>
-
-              <div class="item">
-                <div class="item-icon"><i class="fas fa-users"></i></div>
-                <div>
-                  <span class="item-label">জামাত/শ্রেণী</span>
-                  <div class="item-value">${escapeHtml(jamatName || 'উল্লেখ নেই')}</div>
-                </div>
-              </div>
-
-              <div class="item">
-                <div class="item-icon"><i class="fas fa-tag"></i></div>
-                <div>
-                  <span class="item-label">সমমান</span>
-                  <div class="item-value">${eqHTML}</div>
-                </div>
-              </div>
-
-              <div class="item">
-                <div class="item-icon"><i class="fas fa-phone"></i></div>
-                <div>
-                  <span class="item-label">মোবাইল (মা/বোন)</span>
-                  <div class="item-value">${escapeHtml(phoneMother || 'উল্লেখ নেই')}</div>
-                </div>
-              </div>
-
-              <div class="item">
-                <div class="item-icon"><i class="fas fa-phone"></i></div>
-                <div>
-                  <span class="item-label">মোবাইল (বাবা/ভাই)</span>
-                  <div class="item-value">${escapeHtml(phoneFatherBrother || 'উল্লেখ নেই')}</div>
-                </div>
-              </div>
-
-              <div class="item">
-                <div class="item-icon"><i class="fas fa-calendar-alt"></i></div>
-                <div>
-                  <span class="item-label">জন্ম নিবন্ধন</span>
-                  <div class="item-value">${escapeHtml(birthReg || 'উল্লেখ নেই')}</div>
-                </div>
-              </div>
-
-              <div class="item">
-                <div class="item-icon"><i class="fas fa-cake-candles"></i></div>
-                <div>
-                  <span class="item-label">জন্ম তারিখ</span>
-                  <div class="item-value">${escapeHtml(dob || 'উল্লেখ নেই')}</div>
-                </div>
-              </div>
-
-              <div class="item full">
-                <div class="item-icon"><i class="fas fa-map-pin"></i></div>
-                <div>
-                  <span class="item-label">ঠিকানা</span>
-                  <div class="item-value">${escapeHtml(address || 'উল্লেখ নেই')}</div>
-                </div>
-              </div>
-
-              <div class="item">
-                <div class="item-icon"><i class="fas fa-droplet"></i></div>
-                <div>
-                  <span class="item-label">রক্তের গ্রুপ</span>
-                  <div class="item-value">${bloodHTML}</div>
-                </div>
-              </div>
-
-              <div class="item">
-                <div class="item-icon"><i class="fas fa-info-circle"></i></div>
-                <div>
-                  <span class="item-label">শিক্ষার্থী ধরণ</span>
-                  <div class="item-value">
-                    ${escapeHtml(status || 'উল্লেখ নেই')}
-                    ${status ? ` <span class="badge ${getBadgeClass(status)}"><i class="fas ${getBadgeIcon(status)}"></i> ${escapeHtml(statusLabel)}</span>` : ''}
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-
-          // Overlay
-          let mainStatus = status;
-          let subStatus = '';
-          if (status.includes('–')) { let parts = status.split('–'); mainStatus = parts[0].trim(); subStatus = parts[1] ? parts[1].trim() : ''; }
-          else if (status.includes('—')) { let parts = status.split('—'); mainStatus = parts[0].trim(); subStatus = parts[1] ? parts[1].trim() : ''; }
-          else if (status.includes('-')) { let parts = status.split('-'); mainStatus = parts[0].trim(); subStatus = parts[1] ? parts[1].trim() : ''; }
-          if (status.includes('সাময়িক ভর্তি বাতিল')) { mainStatus = 'সাময়িক ভর্তি বাতিল'; subStatus = ''; }
-          else if (status.includes('পূর্ণ ভর্তি বাতিল')) { mainStatus = 'পূর্ণ ভর্তি বাতিল'; subStatus = ''; }
-
-          overlayMain.innerText = mainStatus || 'স্ট্যাটাস';
-          overlaySub.innerText = subStatus || '';
-          const isWarning = status.includes('ত্যাগকৃত') || status.includes('বহিষ্কৃত') || status.includes('বাতিল');
-          overlay.classList.add('active');
-          if (isWarning) {
-            overlay.classList.add('warning');
-            overlaySub.classList.add('warning-sub');
-          } else {
-            overlay.classList.remove('warning');
-            overlaySub.classList.remove('warning-sub');
-          }
-
-          if (isWarning) {
-            infoDiv.innerHTML = `
-              <div class="blocked">
-                <span class="blocked-icon">⛔</span>
-                <div class="blocked-title">${escapeHtml(mainStatus)}</div>
-                <div class="blocked-sub">${escapeHtml(subStatus) || 'অনুমতি নেই'}</div>
-                <div class="blocked-msg"><i class="fas fa-lock"></i> বিস্তারিত তথ্য দেখা যাবে না</div>
-              </div>
-            `;
-          } else {
-            infoDiv.innerHTML = fullHTML;
-            setTimeout(() => { overlay.classList.remove('active', 'warning'); }, 800);
-          }
-        })
-        .catch(() => {
+        if (!resultPayload || (!resultPayload.blocked && !resultPayload.student)) {
+          yearDiv.innerHTML = `শিক্ষাবর্ষ: ${escapeHtml(searchedYear || 'নির্ধারিত নয়')}`;
           infoDiv.innerHTML = `
             <div class="not-found">
-              <i class="fas fa-exclamation-circle"></i>
-              <h2>সংযোগ সমস্যা</h2>
-              <p>আবার চেষ্টা করুন</p>
+              <i class="fas fa-search"></i>
+              <h2>শিক্ষার্থী পাওয়া যায়নি</h2>
+              <p>${escapeHtml(searchedYear)}</p>
+              <p style="margin-top:8px;">জামাত: ${escapeHtml(searchedJamat)}<br>রেজি: ${escapeHtml(searchedReg)}</p>
             </div>
           `;
           overlay.classList.remove('active', 'warning');
-        });
+          return;
+        }
+
+        const displayYear = resultPayload.displayYear || searchedYear;
+        yearDiv.innerHTML = `শিক্ষাবর্ষ: ${escapeHtml(displayYear)}`;
+
+        const mainStatus = resultPayload.mainStatus || 'স্ট্যাটাস';
+        const subStatus = resultPayload.subStatus || '';
+        overlayMain.innerText = mainStatus;
+        overlaySub.innerText = subStatus;
+        overlay.classList.add('active');
+
+        if (resultPayload.blocked) {
+          overlay.classList.add('warning');
+          overlaySub.classList.add('warning-sub');
+          infoDiv.innerHTML = `
+            <div class="blocked">
+              <span class="blocked-icon">⛔</span>
+              <div class="blocked-title">${escapeHtml(mainStatus)}</div>
+              <div class="blocked-sub">${escapeHtml(subStatus) || 'অনুমতি নেই'}</div>
+              <div class="blocked-msg"><i class="fas fa-lock"></i> বিস্তারিত তথ্য দেখা যাবে না</div>
+            </div>
+          `;
+          return;
+        }
+
+        overlay.classList.remove('warning');
+        overlaySub.classList.remove('warning-sub');
+
+        const s = resultPayload.student || {};
+        const studentName = s.studentName || '';
+        const studentReg = s.studentReg || '';
+        const studentRoll = s.studentRoll || '';
+        const fatherName = s.fatherName || '';
+        const marhalaName = s.marhalaName || '';
+        const jamatName = s.jamatName || '';
+        const somoman = s.somoman || '';
+        const phoneMother = s.phoneMother || '';
+        const phoneFatherBrother = s.phoneFatherBrother || '';
+        const birthReg = s.birthReg || '';
+        const dob = s.dob || '';
+        const address = s.address || '';
+        const blood = s.blood || '';
+        const status = s.status || '';
+
+        const portalTarget = studentReg
+          ? `/student-portal/s/${encodeURIComponent(bnToEnNumber(studentReg).trim())}`
+          : '/student-portal';
+        topPortalLinkBtn.setAttribute('href', portalTarget);
+        promoCtaLink.setAttribute('href', portalTarget);
+
+        const getBadgeClass = (st) => {
+          if (!st) return 'info';
+          if (st.includes('ত্যাগকৃত') || st.includes('বহিষ্কৃত') || st.includes('বাতিল')) return 'danger';
+          if (st.includes('অধ্যয়নরত') || st.includes('অধ্যয়নরত') || st.includes('সক্রিয়') || st.includes('সক্রিয়') || st.toLowerCase() === 'active') return 'success';
+          if (st.includes('অপেক্ষমাণ') || st.includes('স্থগিত')) return 'warning';
+          return 'info';
+        };
+
+        const getBadgeIcon = (st) => {
+          if (!st) return 'fa-circle-info';
+          if (st.includes('ত্যাগকৃত') || st.includes('বহিষ্কৃত') || st.includes('বাতিল')) return 'fa-circle-exclamation';
+          if (st.includes('অধ্যয়নরত') || st.includes('অধ্যয়নরত') || st.includes('সক্রিয়') || st.includes('সক্রিয়') || st.toLowerCase() === 'active') return 'fa-circle-check';
+          if (st.includes('অপেক্ষমাণ') || st.includes('স্থগিত')) return 'fa-clock';
+          return 'fa-circle-info';
+        };
+
+        const bloodHTML = (blood && blood !== 'জানা নেই') ? `
+          <span class="blood-badge">
+            <i class="fas fa-droplet"></i>
+            <span class="label">রক্তের গ্রুপ</span>
+            ${escapeHtml(blood)}
+          </span>
+        ` : `<span class="item-value empty">${blood ? escapeHtml(blood) : 'উল্লেখ নেই'}</span>`;
+
+        const eqHTML = somoman ? escapeHtml(somoman) : `<span class="item-value empty">উল্লেখ নেই</span>`;
+        const statusLabel = status ? status.split(/[-–—]/)[0].trim() : '';
+
+        const fullHTML = `
+          <div class="profile">
+            <div>
+              <div class="profile-name">${escapeHtml(studentName || 'উল্লেখ নেই')}</div>
+              <div class="profile-id">
+                <i class="fas fa-qrcode"></i>
+                ${escapeHtml(studentReg || 'N/A')}
+              </div>
+            </div>
+            <div class="profile-avatar">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="item">
+              <div class="item-icon"><i class="fas fa-id-card"></i></div>
+              <div>
+                <span class="item-label">রেজিস্ট্রেশন</span>
+                <div class="item-value">${escapeHtml(studentReg || 'উল্লেখ নেই')}</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="item-icon"><i class="fas fa-sort-numeric-up"></i></div>
+              <div>
+                <span class="item-label">রোল নম্বর</span>
+                <div class="item-value">${escapeHtml(studentRoll || 'উল্লেখ নেই')}</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="item-icon"><i class="fas fa-user-tie"></i></div>
+              <div>
+                <span class="item-label">পিতার নাম</span>
+                <div class="item-value">${escapeHtml(fatherName || 'উল্লেখ নেই')}</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="item-icon"><i class="fas fa-graduation-cap"></i></div>
+              <div>
+                <span class="item-label">মারহালা</span>
+                <div class="item-value">${escapeHtml(marhalaName || 'উল্লেখ নেই')}</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="item-icon"><i class="fas fa-users"></i></div>
+              <div>
+                <span class="item-label">জামাত/শ্রেণী</span>
+                <div class="item-value">${escapeHtml(jamatName || 'উল্লেখ নেই')}</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="item-icon"><i class="fas fa-tag"></i></div>
+              <div>
+                <span class="item-label">সমমান</span>
+                <div class="item-value">${eqHTML}</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="item-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <span class="item-label">মোবাইল (মা/বোন)</span>
+                <div class="item-value">${escapeHtml(phoneMother || 'উল্লেখ নেই')}</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="item-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <span class="item-label">মোবাইল (বাবা/ভাই)</span>
+                <div class="item-value">${escapeHtml(phoneFatherBrother || 'উল্লেখ নেই')}</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="item-icon"><i class="fas fa-calendar-alt"></i></div>
+              <div>
+                <span class="item-label">জন্ম নিবন্ধন</span>
+                <div class="item-value">${escapeHtml(birthReg || 'উল্লেখ নেই')}</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="item-icon"><i class="fas fa-cake-candles"></i></div>
+              <div>
+                <span class="item-label">জন্ম তারিখ</span>
+                <div class="item-value">${escapeHtml(dob || 'উল্লেখ নেই')}</div>
+              </div>
+            </div>
+
+            <div class="item full">
+              <div class="item-icon"><i class="fas fa-map-pin"></i></div>
+              <div>
+                <span class="item-label">ঠিকানা</span>
+                <div class="item-value">${escapeHtml(address || 'উল্লেখ নেই')}</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="item-icon"><i class="fas fa-droplet"></i></div>
+              <div>
+                <span class="item-label">রক্তের গ্রুপ</span>
+                <div class="item-value">${bloodHTML}</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="item-icon"><i class="fas fa-info-circle"></i></div>
+              <div>
+                <span class="item-label">শিক্ষার্থী ধরণ</span>
+                <div class="item-value">
+                  ${escapeHtml(status || 'উল্লেখ নেই')}
+                  ${status ? ` <span class="badge ${getBadgeClass(status)}"><i class="fas ${getBadgeIcon(status)}"></i> ${escapeHtml(statusLabel)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        infoDiv.innerHTML = fullHTML;
+        setTimeout(function() {
+          overlay.classList.remove('active', 'warning');
+          try {
+            if (!sessionStorage.getItem('verify_promo_dismissed')) {
+              setTimeout(openPromoModal, 350);
+            }
+          } catch {}
+        }, 800);
+      }
+
+      let activeLookupState = null; // { year, jamat, reg, challenge, hasPhone }
+      let lookupSeq = 0;
+      let verifySeq = 0;
+      let lookupDebounceTimer = null;
+
+      function setLookupStatus(type, html) {
+        if (!type || !html) {
+          vfLookupStatus.className = 'vf-lookup-status';
+          vfLookupStatus.innerHTML = '';
+          return;
+        }
+        vfLookupStatus.className = 'vf-lookup-status show ' + type;
+        vfLookupStatus.innerHTML = html;
+      }
+
+      function setStepFeedback(type, msg) {
+        if (!type || !msg) {
+          vfLast2Feedback.className = 'vf-step-feedback';
+          vfLast2Feedback.innerHTML = '';
+          return;
+        }
+        const icon = type === 'ok' ? 'fa-circle-check' : 'fa-circle-exclamation';
+        vfLast2Feedback.className = 'vf-step-feedback show ' + type;
+        vfLast2Feedback.innerHTML = `<i class="fas ${icon}"></i><span>${escapeHtml(msg)}</span>`;
+      }
+
+      function setSubmitBtnDefault() {
+        vfSubmitBtn.disabled = false;
+        vfSubmitBtn.innerHTML = '<span>প্রোফাইলে প্রবেশ করুন</span><i class="fas fa-arrow-right"></i>';
+      }
+
+      function resetMatchedStudentStep() {
+        activeLookupState = null;
+        vfMobileVerifyStep.classList.remove('show');
+        vfLast2.disabled = false;
+        vfLast2.style.display = '';
+        vfLast2.value = '';
+        vfLast2.classList.remove('is-error', 'is-valid');
+        vfAltPhonesText.style.display = 'none';
+        vfAltPhonesText.innerText = '';
+        setStepFeedback('', '');
+        setSubmitBtnDefault();
+      }
+
+      function revealMatchedLookupStep(data, chosenYear, chosenJamat, chosenReg, focusLast2) {
+        setLookupStatus('', '');
+        showVfError('');
+
+        if (!data.hasPhone || !data.challenge) {
+          activeLookupState = { year: chosenYear, jamat: chosenJamat, reg: chosenReg, challenge: '', hasPhone: false };
+          vfPhonePrefixDigits.innerText = 'সংরক্ষিত নম্বর নেই';
+          vfAltPhonesText.style.display = 'block';
+          vfAltPhonesText.innerText = 'এই শিক্ষার্থীর অভিভাবকের মোবাইল নম্বর সংরক্ষিত নেই। অনুগ্রহ করে মাদরাসা অফিসে যোগাযোগ করুন।';
+          vfLast2.disabled = true;
+          vfLast2.style.display = 'none';
+          vfMobileVerifyStep.classList.add('show');
+          vfSubmitBtn.disabled = true;
+          vfSubmitBtn.innerHTML = '<span>মোবাইল নম্বর নেই</span><i class="fas fa-lock"></i>';
+          return;
+        }
+
+        activeLookupState = {
+          year: chosenYear,
+          jamat: chosenJamat,
+          reg: chosenReg,
+          challenge: data.challenge,
+          hasPhone: true
+        };
+        setSubmitBtnDefault();
+        vfLast2.disabled = false;
+        vfLast2.style.display = '';
+        vfLast2.value = '';
+        vfLast2.classList.remove('is-error', 'is-valid');
+        setStepFeedback('', '');
+        vfPhonePrefixDigits.innerText = data.primaryPrefix;
+
+        if (Array.isArray(data.altPrefixes) && data.altPrefixes.length > 0) {
+          vfAltPhonesText.style.display = 'block';
+          vfAltPhonesText.innerText = 'বিকল্প নম্বর: ' + data.altPrefixes.join(' / ');
+        } else {
+          vfAltPhonesText.style.display = 'none';
+          vfAltPhonesText.innerText = '';
+        }
+
+        vfMobileVerifyStep.classList.add('show');
+        if (focusLast2) {
+          setTimeout(function() { vfLast2.focus(); }, 40);
+        }
+      }
+
+      function getFormSelections() {
+        return {
+          chosenYear: vfYear.value === '__custom__' ? vfYearCustom.value.trim() : vfYear.value.trim(),
+          chosenJamat: vfJamat.value === '__custom__' ? vfJamatCustom.value.trim() : vfJamat.value.trim(),
+          chosenReg: vfReg.value.trim()
+        };
+      }
+
+      async function performStudentLookup(focusLast2) {
+        const sel = getFormSelections();
+        const mySeq = ++lookupSeq;
+        showVfError('');
+
+        if (!sel.chosenYear || !sel.chosenJamat || !normalizeRegToken(sel.chosenReg)) {
+          resetMatchedStudentStep();
+          if (sel.chosenReg && !sel.chosenJamat) {
+            setLookupStatus('info-state', '<i class="fas fa-circle-info"></i><span>মোবাইল নম্বর প্রিভিউ দেখতে অনুগ্রহ করে জামাত/শ্রেণী নির্বাচন করুন।</span>');
+          } else {
+            setLookupStatus('', '');
+          }
+          return null;
+        }
+
+        setLookupStatus('loading-state', '<i class="fas fa-spinner fa-spin"></i><span>সুরক্ষিত সার্ভারে শিক্ষার্থীর তথ্য যাচাই করা হচ্ছে...</span>');
+        try {
+          const res = await fetch('/api/public/verify/lookup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ year: sel.chosenYear, jamat: sel.chosenJamat, reg: sel.chosenReg })
+          });
+          if (mySeq !== lookupSeq) return null;
+          const payload = await res.json();
+          if (!res.ok) {
+            resetMatchedStudentStep();
+            setLookupStatus('warn-state', `<i class="fas fa-triangle-exclamation"></i><span>${escapeHtml(payload?.error || 'তথ্য যাচাই করা যায়নি।')}</span>`);
+            return null;
+          }
+          if (!payload || !payload.found) {
+            resetMatchedStudentStep();
+            setLookupStatus('warn-state', '<i class="fas fa-triangle-exclamation"></i><span>প্রদত্ত শিক্ষাবর্ষ, জামাত ও আইডি অনুযায়ী কোনো শিক্ষার্থী পাওয়া যায়নি।</span>');
+            return null;
+          }
+          revealMatchedLookupStep(payload, sel.chosenYear, sel.chosenJamat, sel.chosenReg, focusLast2);
+          return payload;
+        } catch {
+          if (mySeq !== lookupSeq) return null;
+          resetMatchedStudentStep();
+          setLookupStatus('warn-state', '<i class="fas fa-circle-exclamation"></i><span>সার্ভার সংযোগে সমস্যা হয়েছে। পুনরায় চেষ্টা করুন।</span>');
+          return null;
+        }
+      }
+
+      async function submitServerProfileVerification(last2Digits) {
+        if (!activeLookupState || !activeLookupState.hasPhone || !activeLookupState.challenge) {
+          return;
+        }
+        const clean2 = bnToEnNumber(String(last2Digits || '')).replace(/\D/g, '').slice(-2);
+        if (clean2.length !== 2) {
+          vfLast2.classList.add('is-error');
+          setStepFeedback('err', 'মোবাইল নম্বরের শেষ ২টি অঙ্ক সঠিকভাবে লিখুন।');
+          return;
+        }
+
+        const myVerifySeq = ++verifySeq;
+        const snapshot = Object.assign({}, activeLookupState);
+        vfSubmitBtn.disabled = true;
+        vfSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>যাচাই চলছে...</span>';
+
+        try {
+          const res = await fetch('/api/public/verify/profile', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              year: snapshot.year,
+              jamat: snapshot.jamat,
+              reg: snapshot.reg,
+              last2: clean2,
+              challenge: snapshot.challenge
+            })
+          });
+          if (myVerifySeq !== verifySeq) return;
+          const payload = await res.json();
+
+          if (!res.ok || !payload || !payload.verified) {
+            setSubmitBtnDefault();
+            vfLast2.classList.remove('is-valid');
+            vfLast2.classList.add('is-error');
+            setStepFeedback('err', payload?.error || 'বসানো শেষ ২ সংখ্যা মেলেনি।');
+            if (res.status === 401) {
+              activeLookupState = null;
+            }
+            return;
+          }
+
+          vfLast2.classList.remove('is-error');
+          vfLast2.classList.add('is-valid');
+          setStepFeedback('ok', 'সঠিক হয়েছে! প্রোফাইলে প্রবেশ করা হচ্ছে...');
+          manualSearchContainer.style.display = 'none';
+          try {
+            const nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('year', snapshot.year);
+            nextUrl.searchParams.set('jamat', snapshot.jamat);
+            nextUrl.searchParams.set('reg', bnToEnNumber(snapshot.reg));
+            window.history.replaceState({}, '', nextUrl.toString());
+          } catch {}
+          setSubmitBtnDefault();
+          renderStudentResult(payload, snapshot.year, snapshot.jamat, snapshot.reg);
+        } catch {
+          if (myVerifySeq !== verifySeq) return;
+          setSubmitBtnDefault();
+          vfLast2.classList.add('is-error');
+          setStepFeedback('err', 'সার্ভার সংযোগে সমস্যা হয়েছে। পুনরায় চেষ্টা করুন।');
+        }
+      }
+
+      function scheduleAutoLookup(delayMs, focusLast2) {
+        if (lookupDebounceTimer) clearTimeout(lookupDebounceTimer);
+        resetMatchedStudentStep();
+        const sel = getFormSelections();
+        if (!sel.chosenYear || !sel.chosenJamat || !normalizeRegToken(sel.chosenReg)) {
+          if (sel.chosenReg && !sel.chosenJamat) {
+            setLookupStatus('info-state', '<i class="fas fa-circle-info"></i><span>মোবাইল নম্বর প্রিভিউ দেখতে অনুগ্রহ করে জামাত/শ্রেণী নির্বাচন করুন।</span>');
+          } else {
+            setLookupStatus('', '');
+          }
+          return;
+        }
+        setLookupStatus('loading-state', '<i class="fas fa-spinner fa-spin"></i><span>আইডি যাচাই করা হচ্ছে...</span>');
+        lookupDebounceTimer = setTimeout(function() {
+          performStudentLookup(Boolean(focusLast2));
+        }, delayMs);
+      }
+
+      vfYear.addEventListener('change', function() { scheduleAutoLookup(120, false); });
+      vfYearCustom.addEventListener('input', function() { scheduleAutoLookup(450, false); });
+      vfJamat.addEventListener('change', function() { scheduleAutoLookup(120, Boolean(vfReg.value.trim())); });
+      vfJamatCustom.addEventListener('input', function() { scheduleAutoLookup(450, false); });
+      vfReg.addEventListener('input', function() { scheduleAutoLookup(420, false); });
+      vfReg.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (lookupDebounceTimer) clearTimeout(lookupDebounceTimer);
+          performStudentLookup(true);
+        }
+      });
+      vfCheckIdBtn.addEventListener('click', function() {
+        if (lookupDebounceTimer) clearTimeout(lookupDebounceTimer);
+        performStudentLookup(true);
+      });
+
+      vfLast2.addEventListener('input', function() {
+        showVfError('');
+        const raw = vfLast2.value || '';
+        const clean2 = bnToEnNumber(raw).replace(/\D/g, '').slice(0, 2);
+        if (bnToEnNumber(raw).replace(/\D/g, '').length > 2) {
+          vfLast2.value = clean2;
+        }
+        vfLast2.classList.remove('is-error', 'is-valid');
+        setStepFeedback('', '');
+
+        if (clean2.length === 2 && activeLookupState && activeLookupState.hasPhone) {
+          submitServerProfileVerification(clean2);
+        }
+      });
+
+      manualVerifyForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        showVfError('');
+
+        const sel = getFormSelections();
+        if (!sel.chosenYear) {
+          showVfError('অনুগ্রহ করে শিক্ষাবর্ষ নির্বাচন করুন বা লিখুন।');
+          return;
+        }
+        if (!sel.chosenJamat) {
+          showVfError('অনুগ্রহ করে জামাত/শ্রেণী নির্বাচন করুন।');
+          return;
+        }
+        if (!normalizeRegToken(sel.chosenReg)) {
+          showVfError('সঠিক রেজিস্ট্রেশন বা আইডি নম্বর লিখুন।');
+          vfReg.focus();
+          return;
+        }
+
+        if (!activeLookupState ||
+          activeLookupState.year !== sel.chosenYear ||
+          activeLookupState.jamat !== sel.chosenJamat ||
+          normalizeRegToken(activeLookupState.reg) !== normalizeRegToken(sel.chosenReg)) {
+          vfSubmitBtn.disabled = true;
+          vfSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>খোঁজা হচ্ছে...</span>';
+          const res = await performStudentLookup(true);
+          setSubmitBtnDefault();
+          if (!res || !res.found) {
+            showVfError('প্রদত্ত শিক্ষাবর্ষ, জামাত ও আইডি অনুযায়ী কোনো শিক্ষার্থী পাওয়া যায়নি।');
+          }
+          return;
+        }
+
+        const chosenLast2 = bnToEnNumber(vfLast2.value.trim()).replace(/\D/g, '').slice(-2);
+        if (chosenLast2.length !== 2) {
+          vfLast2.classList.add('is-error');
+          setStepFeedback('err', 'উপরোক্ত নম্বরের পরবর্তী শেষ ২টি সংখ্যা সঠিকভাবে লিখুন।');
+          vfLast2.focus();
+          return;
+        }
+
+        await submitServerProfileVerification(chosenLast2);
+      });
+
+      // Strictly require mobile last-2 verification even when opened with QR URL params
+      loadVerifyMetadata().then(function() {
+        actionsBar.style.display = 'flex';
+        toggleManualSearchBtn.style.display = 'none';
+        manualSearchContainer.style.display = 'block';
+        infoDiv.innerHTML = '';
+        overlay.classList.remove('active', 'warning');
+
+        if (yearParam) vfYear.value = yearParam;
+        if (jamatParam) vfJamat.value = jamatParam;
+        if (regRaw) vfReg.value = regRaw;
+
+        if (yearParam && jamatParam && normalizeRegToken(regRaw)) {
+          yearDiv.innerHTML = `শিক্ষাবর্ষ: ${escapeHtml(yearParam)}`;
+          performStudentLookup(true);
+        } else {
+          yearDiv.innerHTML = 'শিক্ষাবর্ষ: ম্যানুয়াল যাচাই';
+        }
+      });
     })();
   </script>
 </body>
